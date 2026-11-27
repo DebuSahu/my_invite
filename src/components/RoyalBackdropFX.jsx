@@ -120,8 +120,10 @@ export function SacredSilkMarquee() {
       <span className="marquee-star">✦</span>
       <span>शुभ विवाह — मयंक संग सपना</span>
       <span className="marquee-star">❖</span>
-      <span>Shubh Parinayotsav • February 2027</span>
+      <span>Shubh Parinayotsav • Jan – Feb 2027</span>
       <span className="marquee-star">✦</span>
+      <span>गुलमोहर गार्डन, कादिलपुर, प्रयागराज</span>
+      <span className="marquee-star">❖</span>
       <span>होटल सूर्या गैलेक्सी, शुक्लागंज, उन्नाव</span>
       <span className="marquee-star">❖</span>
       <span>सप्रेम निमंत्रण • साहू एवं कुशवाहा परिवार</span>

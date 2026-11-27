@@ -63,8 +63,8 @@ export default function EntranceGate({ onOpen }) {
         </h1>
 
         <p className="gate-dates-line">
-          Auspicious Parinayotsav &bull; <strong>February 2027</strong> &bull; Sahu &amp; Kushwaha
-          Families
+          Auspicious Parinayotsav &bull; <strong>Jan &ndash; Feb 2027</strong> &bull; Sahu &amp;
+          Kushwaha Families
         </p>
 
         <button type="button" className="royal-seal-button" onClick={handleEnter}>

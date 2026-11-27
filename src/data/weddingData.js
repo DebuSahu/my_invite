@@ -30,6 +30,26 @@ export const WEDDING_DATA = {
     },
   },
   dates: {
+    haldiMehndi: {
+      id: 'haldi',
+      title: 'Haldi & Mehndi',
+      hindiTitle: 'शुभ हल्दी एवं मेहंदी उत्सव',
+      shortDate: '31 Jan 2027',
+      fullDate: 'Sunday, 31 January 2027',
+      isoTarget: '2027-01-31T11:00:00+05:30',
+      day: '31',
+      monthYear: 'January 2027',
+      weekday: 'Sunday',
+      venueName: 'Gulmohar Garden',
+      venueLocality: 'Kadilpur, Prayagraj',
+      venueFull: 'Gulmohar Garden, Kadilpur, Prayagraj',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Gulmohar+Garden,+Kadilpur,+Prayagraj',
+      subtitle: 'Turmeric Blessings & Henna Celebration',
+      description:
+        'An auspicious morning of golden Haldi ubtan blessings, traditional folk melodies, and intricate bridal Mehndi surrounded by joyful family warmth.',
+      ritualHighlights: ['Haldi Ubtan', 'Bridal Mehndi', 'Folk Sangeet', 'Family Blessings'],
+    },
     wedding: {
       id: 'vivah',
       title: 'Shubh Vivah',
@@ -40,6 +60,11 @@ export const WEDDING_DATA = {
       day: '02',
       monthYear: 'February 2027',
       weekday: 'Tuesday',
+      venueName: 'Gulmohar Garden',
+      venueLocality: 'Kadilpur, Prayagraj',
+      venueFull: 'Gulmohar Garden, Kadilpur, Prayagraj',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Gulmohar+Garden,+Kadilpur,+Prayagraj',
       subtitle: 'Sacred Hindu Wedding Ceremony',
       description:
         'Auspicious union consecrated with Vedic mantras, Jaimala, Kanyadaan, Saptapadi (Seven Sacred Pheras) around the Holy Agni, and heartfelt family blessings.',
@@ -74,6 +99,12 @@ export const WEDDING_DATA = {
         'Every auspicious Hindu rite begins by invoking Lord Vignaharta Ganesha and consecrating the Purna Kalash for peace, prosperity, and divine protection.',
     },
     {
+      sanskrit: 'हल्दी एवं मेहंदी उत्सव',
+      title: 'Haldi & Mehndi Festivities',
+      description:
+        'Celebrated at Gulmohar Garden, Kadilpur, Prayagraj with fragrant turmeric blessings for purity and radiance, accompanied by bridal henna and joyful folk songs.',
+    },
+    {
       sanskrit: 'वरमाला (जयमाला)',
       title: 'Varmala / Jaimala',
       description:
@@ -83,7 +114,7 @@ export const WEDDING_DATA = {
       sanskrit: 'सप्तपदी (सात फेरे)',
       title: 'Saptapadi — Seven Sacred Vows',
       description:
-        'Walking seven circles around the sacred fire (Agni) as witness, the couple pledges eternal friendship, nourishment, strength, joy, and lifelong devotion.',
+        'Walking seven circles around the sacred fire (Agni) at Gulmohar Garden, Kadilpur, Prayagraj, the couple pledges eternal friendship, strength, joy, and lifelong devotion.',
     },
     {
       sanskrit: 'आशीर्वाद समारोह',
@@ -104,18 +135,37 @@ export const WEDDING_DATA = {
 };
 
 export function downloadEventIcs(eventKey) {
-  const isVivah = eventKey === 'vivah';
-  const summary = isVivah
-    ? 'Shubh Vivah: Mayank & Sapna (Hindu Wedding)'
-    : 'Grand Reception: Mayank & Sapna';
-  const dtStart = isVivah ? '20270202T190000' : '20270205T193000';
-  const dtEnd = isVivah ? '20270202T235900' : '20270205T233000';
-  const location = isVivah
-    ? 'Shubh Vivah Ceremony — Sahu & Kushwaha Families'
-    : 'Hotel Surya Galaxy, Shuklaganj, Unnao';
-  const description = isVivah
-    ? 'Sacred Hindu Wedding of Mayank (S/o Smt. Savita Sahu & Shri Om Prakash Sahu) and Sapna (D/o Smt. Kiran Kushawaha & Late Ramesh Kushwaha).'
-    : 'Grand Wedding Reception of Mayank & Sapna at Hotel Surya Galaxy, Shuklaganj, Unnao.';
+  const configs = {
+    haldi: {
+      summary: 'Haldi & Mehndi: Mayank & Sapna',
+      dtStart: '20270131T110000',
+      dtEnd: '20270131T180000',
+      location: 'Gulmohar Garden, Kadilpur, Prayagraj',
+      description:
+        'Haldi & Mehndi Celebration of Mayank & Sapna at Gulmohar Garden, Kadilpur, Prayagraj.',
+      filename: 'Mayank-Sapna-Haldi-Mehndi-31Jan2027.ics',
+    },
+    vivah: {
+      summary: 'Shubh Vivah: Mayank & Sapna (Hindu Wedding)',
+      dtStart: '20270202T190000',
+      dtEnd: '20270202T235900',
+      location: 'Gulmohar Garden, Kadilpur, Prayagraj',
+      description:
+        'Sacred Hindu Wedding of Mayank (S/o Smt. Savita Sahu & Shri Om Prakash Sahu) and Sapna (D/o Smt. Kiran Kushawaha & Late Ramesh Kushwaha) at Gulmohar Garden, Kadilpur, Prayagraj.',
+      filename: 'Mayank-Sapna-Shubh-Vivah-2Feb2027.ics',
+    },
+    reception: {
+      summary: 'Grand Reception: Mayank & Sapna',
+      dtStart: '20270205T193000',
+      dtEnd: '20270205T233000',
+      location: 'Hotel Surya Galaxy, Shuklaganj, Unnao',
+      description:
+        'Grand Wedding Reception of Mayank & Sapna at Hotel Surya Galaxy, Shuklaganj, Unnao.',
+      filename: 'Mayank-Sapna-Reception-5Feb2027.ics',
+    },
+  };
+
+  const event = configs[eventKey] || configs.vivah;
 
   const icsContent = [
     'BEGIN:VCALENDAR',
@@ -125,11 +175,11 @@ export function downloadEventIcs(eventKey) {
     'BEGIN:VEVENT',
     `UID:mayank-sapna-${eventKey}-2027@royalvivah`,
     `DTSTAMP:20261127T100000Z`,
-    `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
-    `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
-    `SUMMARY:${summary}`,
-    `LOCATION:${location}`,
-    `DESCRIPTION:${description}`,
+    `DTSTART;TZID=Asia/Kolkata:${event.dtStart}`,
+    `DTEND;TZID=Asia/Kolkata:${event.dtEnd}`,
+    `SUMMARY:${event.summary}`,
+    `LOCATION:${event.location}`,
+    `DESCRIPTION:${event.description}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
@@ -138,9 +188,7 @@ export function downloadEventIcs(eventKey) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = isVivah
-    ? 'Mayank-Sapna-Shubh-Vivah-2Feb2027.ics'
-    : 'Mayank-Sapna-Reception-5Feb2027.ics';
+  link.download = event.filename;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

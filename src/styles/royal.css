@@ -1189,7 +1189,7 @@
 
 .muhurat-reveal-stage {
   position: relative;
-  max-width: 720px;
+  max-width: 880px;
   margin: 0 auto 1.85rem;
 }
 
@@ -1231,8 +1231,8 @@
 
 .panchang-plaques-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 .panchang-plaque {
@@ -1356,9 +1356,17 @@
 }
 
 .plaque-foot {
-  min-height: 1.65rem;
+  min-height: 2.35rem;
   display: flex;
   align-items: center;
+}
+
+.plaque-foot-revealed-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  width: 100%;
 }
 
 .plaque-mystery-note {
@@ -1942,8 +1950,8 @@
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
   margin-bottom: 2.4rem;
 }
 
@@ -1953,10 +1961,10 @@
   border-radius: 24px;
   border: 1.8px solid var(--gold-foil);
   background: linear-gradient(180deg, rgba(87, 10, 28, 0.92) 0%, rgba(44, 5, 14, 0.96) 100%);
-  padding: 1.8rem;
+  padding: 1.45rem;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.05rem;
   box-shadow: var(--shadow-royal);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2133,7 +2141,7 @@
 
 .ritual-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 0.75rem;
   margin-bottom: 1.2rem;
 }
@@ -2204,15 +2212,45 @@
    VENUE PALACE SECTION
    ======================== */
 
+.venues-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
 .venue-palace-card {
   border-radius: 28px;
   border: 2px solid var(--gold-foil);
   background:
     radial-gradient(circle at 50% 25%, rgba(145, 21, 47, 0.48), transparent 65%),
     linear-gradient(180deg, rgba(64, 7, 20, 0.95), rgba(31, 3, 9, 0.98));
-  padding: 2.6rem 1.8rem;
+  padding: 2rem 1.55rem;
   text-align: center;
   box-shadow: var(--shadow-royal);
+  display: flex;
+  flex-direction: column;
+}
+
+.venue-details-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.venue-cta-group {
+  margin-top: auto;
+}
+
+.venue-card-kicker {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f6ce6e;
+  margin-bottom: 1rem;
 }
 
 .palace-illustration {
@@ -3056,7 +3094,9 @@
 @media (max-width: 900px) {
   .couple-showcase,
   .family-cards-grid,
+  .panchang-plaques-grid,
   .events-grid,
+  .venues-dual-grid,
   .blessings-layout {
     grid-template-columns: 1fr;
   }
@@ -3472,6 +3512,10 @@
     font-size: 0.74rem;
     padding: 0.55rem 0.45rem;
     line-height: 1.25;
+  }
+
+  .toggle-pill:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .countdown-grid {

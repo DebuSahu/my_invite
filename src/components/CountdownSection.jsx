@@ -45,6 +45,15 @@ export default function CountdownSection({ datesRevealed = false, onGoToReveal }
             <button
               type="button"
               role="tab"
+              aria-selected={activeEvent === 'haldiMehndi'}
+              className={`toggle-pill ${activeEvent === 'haldiMehndi' ? 'is-active' : ''}`}
+              onClick={() => setActiveEvent('haldiMehndi')}
+            >
+              {datesRevealed ? 'Haldi & Mehndi • 31 Jan 2027' : 'Haldi & Mehndi • Date Sealed'}
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeEvent === 'wedding'}
               className={`toggle-pill ${activeEvent === 'wedding' ? 'is-active' : ''}`}
               onClick={() => setActiveEvent('wedding')}

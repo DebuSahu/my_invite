@@ -7,7 +7,37 @@ import { LitDiya } from './RoyalSvgMotifs';
 
 export default function EventsSection({ datesRevealed = false, onGoToReveal }) {
   const [selectedRitual, setSelectedRitual] = useState(0);
-  const { wedding, reception } = WEDDING_DATA.dates;
+  const { haldiMehndi, wedding, reception } = WEDDING_DATA.dates;
+
+  const cards = [
+    {
+      event: haldiMehndi,
+      icsKey: 'haldi',
+      saveBtnText: 'Save Haldi Date (.ics)',
+      photo: ROYAL_PHOTOS.kalashWelcome,
+      photoAlt: 'AI illustrated sacred golden Kalash and glowing diyas for Haldi and Mehndi festivities',
+      chipIcon: Sparkles,
+      featured: false,
+    },
+    {
+      event: wedding,
+      icsKey: 'vivah',
+      saveBtnText: 'Save Vivah Date (.ics)',
+      photo: ROYAL_PHOTOS.vivahPheras,
+      photoAlt: 'AI illustrated royal mandap Pheras around sacred Havan Kund fire',
+      chipIcon: Flame,
+      featured: false,
+    },
+    {
+      event: reception,
+      icsKey: 'reception',
+      saveBtnText: 'Save Reception Date (.ics)',
+      photo: ROYAL_PHOTOS.receptionPalace,
+      photoAlt: 'AI illustrated twilight royal reception palace glowing with sky lanterns',
+      chipIcon: Sparkles,
+      featured: true,
+    },
+  ];
 
   return (
     <section id="ceremonies" className="section-block events-section reveal-block">
@@ -22,153 +52,90 @@ export default function EventsSection({ datesRevealed = false, onGoToReveal }) {
         </div>
 
         <div className="events-grid">
-          {/* Shubh Vivah Card */}
-          <article className="ceremony-royal-card">
-            <RoyalPortraitFrame
-              src={ROYAL_PHOTOS.vivahPheras}
-              alt="AI illustrated royal mandap Pheras around sacred Havan Kund fire"
-              variant="palace"
-              className="ceremony-banner-frame"
-              kenBurns
-            />
+          {cards.map(({ event, icsKey, saveBtnText, photo, photoAlt, chipIcon: ChipIcon, featured }) => (
+            <article
+              key={event.id}
+              className={`ceremony-royal-card ${featured ? 'ceremony-featured' : ''}`}
+            >
+              <RoyalPortraitFrame
+                src={photo}
+                alt={photoAlt}
+                variant="palace"
+                className="ceremony-banner-frame"
+                kenBurns
+              />
 
-            {datesRevealed ? (
-              <div className="ceremony-date-crest">
-                <span className="crest-day">{wedding.day}</span>
-                <div>
-                  <span className="crest-month">{wedding.monthYear}</span>
-                  <span className="crest-weekday">{wedding.weekday}</span>
+              {datesRevealed ? (
+                <div className="ceremony-date-crest">
+                  <span className="crest-day">{event.day}</span>
+                  <div>
+                    <span className="crest-month">{event.monthYear}</span>
+                    <span className="crest-weekday">{event.weekday}</span>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <button
-                type="button"
-                className="ceremony-date-crest is-sealed"
-                onClick={onGoToReveal}
-              >
-                <span className="crest-day">??</span>
-                <div>
-                  <span className="crest-month">Date Sealed</span>
-                  <span className="crest-weekday">Light Diya above to reveal</span>
-                </div>
-              </button>
-            )}
-
-            <div className="ceremony-body">
-              <p className="ceremony-hindi">{wedding.hindiTitle}</p>
-              <h3 className="ceremony-title">{wedding.title}</h3>
-              <p className="ceremony-subtitle">{wedding.subtitle}</p>
-              <p className="ceremony-desc">{wedding.description}</p>
-
-              <ul className="ritual-chip-list">
-                {wedding.ritualHighlights.map((item) => (
-                  <li key={item} className="ritual-chip">
-                    <Flame size={13} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="ceremony-actions">
-                {datesRevealed ? (
-                  <button
-                    type="button"
-                    className="btn-card-gold"
-                    onClick={() => downloadEventIcs('vivah')}
-                  >
-                    <CalendarPlus size={16} />
-                    <span>Save Vivah Date (.ics)</span>
-                  </button>
-                ) : (
-                  <button type="button" className="btn-card-gold" onClick={onGoToReveal}>
-                    <Flame size={16} />
-                    <span>Light Diya to Reveal Date</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          </article>
-
-          {/* Grand Reception Card */}
-          <article className="ceremony-royal-card ceremony-featured">
-            <RoyalPortraitFrame
-              src={ROYAL_PHOTOS.receptionPalace}
-              alt="AI illustrated twilight royal reception palace glowing with sky lanterns"
-              variant="palace"
-              className="ceremony-banner-frame"
-              kenBurns
-            />
-
-            {datesRevealed ? (
-              <div className="ceremony-date-crest">
-                <span className="crest-day">{reception.day}</span>
-                <div>
-                  <span className="crest-month">{reception.monthYear}</span>
-                  <span className="crest-weekday">{reception.weekday}</span>
-                </div>
-              </div>
-            ) : (
-              <button
-                type="button"
-                className="ceremony-date-crest is-sealed"
-                onClick={onGoToReveal}
-              >
-                <span className="crest-day">??</span>
-                <div>
-                  <span className="crest-month">Date Sealed</span>
-                  <span className="crest-weekday">Light Diya above to reveal</span>
-                </div>
-              </button>
-            )}
-
-            <div className="ceremony-body">
-              <p className="ceremony-hindi">{reception.hindiTitle}</p>
-              <h3 className="ceremony-title">{reception.title}</h3>
-              <p className="ceremony-subtitle">{reception.subtitle}</p>
-              <p className="ceremony-desc">{reception.description}</p>
-
-              <div className="venue-inline-pill">
-                <MapPin size={16} />
-                <span>{reception.venueFull}</span>
-              </div>
-
-              <ul className="ritual-chip-list">
-                {reception.ritualHighlights.map((item) => (
-                  <li key={item} className="ritual-chip">
-                    <Sparkles size={13} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="ceremony-actions">
-                {datesRevealed ? (
-                  <button
-                    type="button"
-                    className="btn-card-gold"
-                    onClick={() => downloadEventIcs('reception')}
-                  >
-                    <CalendarPlus size={16} />
-                    <span>Save Reception Date (.ics)</span>
-                  </button>
-                ) : (
-                  <button type="button" className="btn-card-gold" onClick={onGoToReveal}>
-                    <Flame size={16} />
-                    <span>Light Diya to Reveal Date</span>
-                  </button>
-                )}
-                <a
-                  href={reception.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-card-outline"
+              ) : (
+                <button
+                  type="button"
+                  className="ceremony-date-crest is-sealed"
+                  onClick={onGoToReveal}
                 >
+                  <span className="crest-day">??</span>
+                  <div>
+                    <span className="crest-month">Date Sealed</span>
+                    <span className="crest-weekday">Light Diya above to reveal</span>
+                  </div>
+                </button>
+              )}
+
+              <div className="ceremony-body">
+                <p className="ceremony-hindi">{event.hindiTitle}</p>
+                <h3 className="ceremony-title">{event.title}</h3>
+                <p className="ceremony-subtitle">{event.subtitle}</p>
+                <p className="ceremony-desc">{event.description}</p>
+
+                <div className="venue-inline-pill">
                   <MapPin size={16} />
-                  <span>Open Maps</span>
-                </a>
+                  <span>{event.venueFull}</span>
+                </div>
+
+                <ul className="ritual-chip-list">
+                  {event.ritualHighlights.map((item) => (
+                    <li key={item} className="ritual-chip">
+                      <ChipIcon size={13} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="ceremony-actions">
+                  {datesRevealed ? (
+                    <button
+                      type="button"
+                      className="btn-card-gold"
+                      onClick={() => downloadEventIcs(icsKey)}
+                    >
+                      <CalendarPlus size={16} />
+                      <span>{saveBtnText}</span>
+                    </button>
+                  ) : (
+                    <button type="button" className="btn-card-gold" onClick={onGoToReveal}>
+                      <Flame size={16} />
+                      <span>Light Diya to Reveal Date</span>
+                    </button>
+                  )}
+                  <a
+                    href={event.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-card-outline"
+                  >
+                    <MapPin size={16} />
+                    <span>Open Maps</span>
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
 
         {/* Interactive Hindu Wedding Rituals Guide */}

@@ -3,13 +3,22 @@ import { CalendarHeart, CalendarPlus, Flame, MapPin, RotateCcw, Sparkles } from 
 import { WEDDING_DATA, downloadEventIcs } from '../data/weddingData';
 import { sacredAudio } from '../utils/audioChime';
 
+const HALDI_SPIN_CANDIDATES = [
+  { day: '12', monthYear: 'Jan 2027', weekday: 'Tuesday' },
+  { day: '17', monthYear: 'Jan 2027', weekday: 'Sunday' },
+  { day: '22', monthYear: 'Jan 2027', weekday: 'Friday' },
+  { day: '26', monthYear: 'Jan 2027', weekday: 'Tuesday' },
+  { day: '29', monthYear: 'Jan 2027', weekday: 'Friday' },
+  { day: '30', monthYear: 'Jan 2027', weekday: 'Saturday' },
+];
+
 const VIVAH_SPIN_CANDIDATES = [
   { day: '14', monthYear: 'Jan 2027', weekday: 'Thursday' },
   { day: '19', monthYear: 'Jan 2027', weekday: 'Tuesday' },
   { day: '24', monthYear: 'Jan 2027', weekday: 'Sunday' },
   { day: '28', monthYear: 'Jan 2027', weekday: 'Thursday' },
-  { day: '31', monthYear: 'Jan 2027', weekday: 'Sunday' },
   { day: '01', monthYear: 'Feb 2027', weekday: 'Monday' },
+  { day: '04', monthYear: 'Feb 2027', weekday: 'Thursday' },
 ];
 
 const RECEPTION_SPIN_CANDIDATES = [
@@ -35,13 +44,23 @@ const CELEBRATION_SPARKS = Array.from({ length: 18 }, (_, idx) => {
 
 export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
   const uid = useId().replace(/:/g, '');
-  const { wedding, reception } = WEDDING_DATA.dates;
+  const { haldiMehndi, wedding, reception } = WEDDING_DATA.dates;
 
   // phases: 'locked' | 'igniting' | 'revealed'
   const [phase, setPhase] = useState('locked');
+  const [haldiLocked, setHaldiLocked] = useState(false);
   const [vivahLocked, setVivahLocked] = useState(false);
   const [receptionLocked, setReceptionLocked] = useState(false);
-  const [vivahPreview, setVivahPreview] = useState({ day: '??', monthYear: 'FEB 2027', weekday: 'Auspicious Day' });
+  const [haldiPreview, setHaldiPreview] = useState({
+    day: '??',
+    monthYear: 'JAN 2027',
+    weekday: 'Auspicious Festivity',
+  });
+  const [vivahPreview, setVivahPreview] = useState({
+    day: '??',
+    monthYear: 'FEB 2027',
+    weekday: 'Auspicious Day',
+  });
   const [receptionPreview, setReceptionPreview] = useState({
     day: '??',
     monthYear: 'FEB 2027',
@@ -62,6 +81,11 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
   useEffect(() => clearAllTimers, [clearAllTimers]);
 
   const finishReveal = useCallback(() => {
+    setHaldiPreview({
+      day: haldiMehndi.day,
+      monthYear: haldiMehndi.monthYear,
+      weekday: haldiMehndi.weekday,
+    });
     setVivahPreview({
       day: wedding.day,
       monthYear: wedding.monthYear,
@@ -72,6 +96,7 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
       monthYear: reception.monthYear,
       weekday: reception.weekday,
     });
+    setHaldiLocked(true);
     setVivahLocked(true);
     setReceptionLocked(true);
     setPhase('revealed');
@@ -79,7 +104,18 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
     if (onRevealDates) {
       onRevealDates();
     }
-  }, [onRevealDates, reception.day, reception.monthYear, reception.weekday, wedding.day, wedding.monthYear, wedding.weekday]);
+  }, [
+    haldiMehndi.day,
+    haldiMehndi.monthYear,
+    haldiMehndi.weekday,
+    onRevealDates,
+    reception.day,
+    reception.monthYear,
+    reception.weekday,
+    wedding.day,
+    wedding.monthYear,
+    wedding.weekday,
+  ]);
 
   const handleIgniteReveal = useCallback(() => {
     if (phase !== 'locked') return;
@@ -95,6 +131,7 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
     }
 
     setPhase('igniting');
+    setHaldiLocked(false);
     setVivahLocked(false);
     setReceptionLocked(false);
     sacredAudio.playDiyaIgnite();
@@ -102,18 +139,31 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
     let tickIndex = 0;
     const spinInterval = window.setInterval(() => {
       tickIndex += 1;
-      const vPick = VIVAH_SPIN_CANDIDATES[tickIndex % VIVAH_SPIN_CANDIDATES.length];
+      const hPick = HALDI_SPIN_CANDIDATES[tickIndex % HALDI_SPIN_CANDIDATES.length];
+      const vPick = VIVAH_SPIN_CANDIDATES[(tickIndex + 1) % VIVAH_SPIN_CANDIDATES.length];
       const rPick = RECEPTION_SPIN_CANDIDATES[(tickIndex + 2) % RECEPTION_SPIN_CANDIDATES.length];
 
-      setVivahPreview((prev) => (tickIndex >= 8 ? prev : vPick));
+      setHaldiPreview((prev) => (tickIndex >= 6 ? prev : hPick));
+      setVivahPreview((prev) => (tickIndex >= 9 ? prev : vPick));
       setReceptionPreview(rPick);
-      if (tickIndex <= 9) {
+      if (tickIndex <= 10) {
         sacredAudio.playRevealTick(tickIndex);
       }
     }, 95);
     timersRef.current.push(spinInterval);
 
-    // Lock in Shubh Vivah first for exciting 1-2 cadence
+    // 1-2-3 staggered Panchang reveal cadence
+    const haldiTimer = window.setTimeout(() => {
+      setHaldiPreview({
+        day: haldiMehndi.day,
+        monthYear: haldiMehndi.monthYear,
+        weekday: haldiMehndi.weekday,
+      });
+      setHaldiLocked(true);
+      sacredAudio.playRevealTick(4);
+    }, 580);
+    timersRef.current.push(haldiTimer);
+
     const vivahTimer = window.setTimeout(() => {
       setVivahPreview({
         day: wedding.day,
@@ -121,23 +171,35 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
         weekday: wedding.weekday,
       });
       setVivahLocked(true);
-      sacredAudio.playRevealTick(5);
-    }, 820);
+      sacredAudio.playRevealTick(6);
+    }, 920);
     timersRef.current.push(vivahTimer);
 
     // Lock in Grand Reception & fire celebration!
     const receptionTimer = window.setTimeout(() => {
       window.clearInterval(spinInterval);
       finishReveal();
-    }, 1180);
+    }, 1260);
     timersRef.current.push(receptionTimer);
-  }, [clearAllTimers, finishReveal, phase, wedding.day, wedding.monthYear, wedding.weekday]);
+  }, [
+    clearAllTimers,
+    finishReveal,
+    haldiMehndi.day,
+    haldiMehndi.monthYear,
+    haldiMehndi.weekday,
+    phase,
+    wedding.day,
+    wedding.monthYear,
+    wedding.weekday,
+  ]);
 
   const handleReplay = () => {
     clearAllTimers();
     setPhase('locked');
+    setHaldiLocked(false);
     setVivahLocked(false);
     setReceptionLocked(false);
+    setHaldiPreview({ day: '??', monthYear: 'JAN 2027', weekday: 'Auspicious Festivity' });
     setVivahPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Auspicious Day' });
     setReceptionPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Grand Evening' });
     if (onResetReveal) {
@@ -147,6 +209,54 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
 
   const isRevealed = phase === 'revealed';
   const isIgniting = phase === 'igniting';
+
+  const plaques = [
+    {
+      key: 'haldi',
+      icsKey: 'haldi',
+      saveLabel: 'Save Haldi Date',
+      labelEn: 'Haldi & Mehndi',
+      labelHi: 'हल्दी व मेहंदी',
+      icon: Sparkles,
+      locked: haldiLocked,
+      preview: haldiPreview,
+      venueFull: haldiMehndi.venueFull,
+      sealedNote: 'Kadilpur, Prayagraj',
+      ignitingNote: 'Reading Shubh Nakshatra...',
+      ariaRevealed: `Haldi and Mehndi: ${haldiMehndi.fullDate} at ${haldiMehndi.venueFull}`,
+      ariaSealed: 'Sealed Haldi and Mehndi date. Activate to reveal dates.',
+    },
+    {
+      key: 'vivah',
+      icsKey: 'vivah',
+      saveLabel: 'Save Vivah Date',
+      labelEn: 'Shubh Vivah',
+      labelHi: 'शुभ विवाह',
+      icon: CalendarHeart,
+      locked: vivahLocked,
+      preview: vivahPreview,
+      venueFull: wedding.venueFull,
+      sealedNote: 'Gulmohar Garden, Prayagraj',
+      ignitingNote: 'Reading Panchang...',
+      ariaRevealed: `Shubh Vivah: ${wedding.fullDate} at ${wedding.venueFull}`,
+      ariaSealed: 'Sealed Shubh Vivah date. Activate to reveal wedding date.',
+    },
+    {
+      key: 'reception',
+      icsKey: 'reception',
+      saveLabel: 'Save Reception',
+      labelEn: 'Grand Reception',
+      labelHi: 'आशीर्वाद',
+      icon: Flame,
+      locked: receptionLocked,
+      preview: receptionPreview,
+      venueFull: reception.venueFull,
+      sealedNote: 'Shuklaganj, Unnao',
+      ignitingNote: 'Aligning Shubh Muhurat...',
+      ariaRevealed: `Grand Reception: ${reception.fullDate} at ${reception.venueFull}`,
+      ariaSealed: 'Sealed Grand Reception date. Activate to reveal reception date.',
+    },
+  ];
 
   return (
     <div
@@ -179,122 +289,77 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
           <span className="muhurat-eyebrow-en">Sacred Panchang Muhurat</span>
         </div>
 
-        {/* Twin Panchang Date Tumbler Plaques */}
+        {/* Panchang Date Tumbler Plaques */}
         <div className="panchang-plaques-grid">
-          {/* Shubh Vivah Plaque */}
-          <div
-            className={`panchang-plaque ${
-              vivahLocked ? 'is-plaque-locked' : isIgniting ? 'is-plaque-spinning' : 'is-plaque-sealed'
-            }`}
-            onClick={phase === 'locked' ? handleIgniteReveal : undefined}
-            role={phase === 'locked' ? 'button' : undefined}
-            tabIndex={phase === 'locked' ? 0 : undefined}
-            onKeyDown={
-              phase === 'locked'
-                ? (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleIgniteReveal();
-                    }
-                  }
-                : undefined
-            }
-            aria-label={
-              vivahLocked
-                ? `Shubh Vivah: ${wedding.fullDate}`
-                : 'Sealed Shubh Vivah date. Activate to reveal wedding date.'
-            }
-          >
-            <div className="plaque-head">
-              <CalendarHeart size={16} />
-              <span className="plaque-label-en">Shubh Vivah</span>
-              <span className="plaque-label-hi">शुभ विवाह</span>
-            </div>
-
-            <div className="plaque-tumbler-window">
-              <span className="tumbler-day-num">{vivahPreview.day}</span>
-              <div className="tumbler-meta">
-                <strong className="tumbler-month">{vivahPreview.monthYear}</strong>
-                <span className="tumbler-weekday">{vivahPreview.weekday}</span>
-              </div>
-            </div>
-
-            <div className="plaque-foot">
-              {vivahLocked ? (
-                <button
-                  type="button"
-                  className="plaque-save-chip"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    downloadEventIcs('vivah');
-                  }}
-                >
-                  <CalendarPlus size={13} />
-                  <span>Save Vivah Date</span>
-                </button>
-              ) : (
-                <span className="plaque-mystery-note">
-                  {isIgniting ? 'Reading Panchang...' : 'Tap Diya below to unveil'}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Grand Reception Plaque */}
-          <div
-            className={`panchang-plaque ${
-              receptionLocked
-                ? 'is-plaque-locked'
-                : isIgniting
-                  ? 'is-plaque-spinning'
-                  : 'is-plaque-sealed'
-            }`}
-            onClick={phase === 'locked' ? handleIgniteReveal : undefined}
-            role={phase === 'locked' ? 'button' : undefined}
-            tabIndex={phase === 'locked' ? 0 : undefined}
-            onKeyDown={
-              phase === 'locked'
-                ? (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleIgniteReveal();
-                    }
-                  }
-                : undefined
-            }
-            aria-label={
-              receptionLocked
-                ? `Grand Reception: ${reception.fullDate} at ${reception.venueFull}`
-                : 'Sealed Grand Reception date. Activate to reveal reception date.'
-            }
-          >
-            <div className="plaque-head">
-              <Flame size={16} />
-              <span className="plaque-label-en">Grand Reception</span>
-              <span className="plaque-label-hi">आशीर्वाद</span>
-            </div>
-
-            <div className="plaque-tumbler-window">
-              <span className="tumbler-day-num">{receptionPreview.day}</span>
-              <div className="tumbler-meta">
-                <strong className="tumbler-month">{receptionPreview.monthYear}</strong>
-                <span className="tumbler-weekday">{receptionPreview.weekday}</span>
-              </div>
-            </div>
-
-            <div className="plaque-foot">
-              {receptionLocked ? (
-                <div className="plaque-revealed-venue">
-                  <MapPin size={13} />
-                  <span>{reception.venueFull}</span>
+          {plaques.map((plaque) => {
+            const IconComponent = plaque.icon;
+            return (
+              <div
+                key={plaque.key}
+                className={`panchang-plaque ${
+                  plaque.locked
+                    ? 'is-plaque-locked'
+                    : isIgniting
+                      ? 'is-plaque-spinning'
+                      : 'is-plaque-sealed'
+                }`}
+                onClick={phase === 'locked' ? handleIgniteReveal : undefined}
+                role={phase === 'locked' ? 'button' : undefined}
+                tabIndex={phase === 'locked' ? 0 : undefined}
+                onKeyDown={
+                  phase === 'locked'
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleIgniteReveal();
+                        }
+                      }
+                    : undefined
+                }
+                aria-label={plaque.locked ? plaque.ariaRevealed : plaque.ariaSealed}
+              >
+                <div className="plaque-head">
+                  <IconComponent size={16} />
+                  <span className="plaque-label-en">{plaque.labelEn}</span>
+                  <span className="plaque-label-hi">{plaque.labelHi}</span>
                 </div>
-              ) : (
-                <span className="plaque-mystery-note">
-                  {isIgniting ? 'Aligning Shubh Nakshatra...' : 'Shuklaganj, Unnao'}
-                </span>
-              )}
-            </div>
-          </div>
+
+                <div className="plaque-tumbler-window">
+                  <span className="tumbler-day-num">{plaque.preview.day}</span>
+                  <div className="tumbler-meta">
+                    <strong className="tumbler-month">{plaque.preview.monthYear}</strong>
+                    <span className="tumbler-weekday">{plaque.preview.weekday}</span>
+                  </div>
+                </div>
+
+                <div className="plaque-foot">
+                  {plaque.locked ? (
+                    <div className="plaque-foot-revealed-col">
+                      <div className="plaque-revealed-venue">
+                        <MapPin size={13} />
+                        <span>{plaque.venueFull}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="plaque-save-chip"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          downloadEventIcs(plaque.icsKey);
+                        }}
+                      >
+                        <CalendarPlus size={13} />
+                        <span>{plaque.saveLabel}</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="plaque-mystery-note">
+                      {isIgniting ? plaque.ignitingNote : plaque.sealedNote}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Interactive Ceremonial Diya Ignition & Lotus Trigger */}

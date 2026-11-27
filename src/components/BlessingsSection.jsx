@@ -114,7 +114,10 @@ export default function BlessingsSection({ onShowerFlowers, datesRevealed = fals
                   value={attendingEvent}
                   onChange={(e) => setAttendingEvent(e.target.value)}
                 >
-                  <option value="Both Celebrations">Both Vivah &amp; Reception</option>
+                  <option value="Both Celebrations">All Celebrations (Haldi, Vivah &amp; Reception)</option>
+                  <option value="Haldi & Mehndi">
+                    {datesRevealed ? 'Haldi & Mehndi (31 Jan 2027)' : 'Haldi & Mehndi'}
+                  </option>
                   <option value="Shubh Vivah">
                     {datesRevealed ? 'Shubh Vivah (2 Feb 2027)' : 'Shubh Vivah'}
                   </option>

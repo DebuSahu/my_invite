@@ -54,7 +54,7 @@ export const STORY_SCENES = [
     sealedTitle: 'Seven Sacred Pheras',
     variant: 'palace',
     description:
-      'Hand-in-hand in golden Gathbandhan, circumambulating the glowing Havan Kund blessed by Vedic mantras and loved ones.',
+      'Hand-in-hand in golden Gathbandhan at Gulmohar Garden, Kadilpur, Prayagraj, circumambulating the glowing Havan Kund blessed by Vedic mantras.',
   },
   {
     id: 'reception',
