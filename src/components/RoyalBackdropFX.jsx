@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const SKY_LANTERNS = [
   { id: 1, left: '6%', delay: '0s', duration: '24s', scale: 0.92 },
@@ -8,33 +8,47 @@ const SKY_LANTERNS = [
 ];
 
 export function ScrollProgressGarland() {
-  const [progress, setProgress] = useState(0);
+  const fillRef = useRef(null);
+  const jewelRef = useRef(null);
 
   useEffect(() => {
-    const updateScroll = () => {
+    let rafId = 0;
+
+    const applyProgress = () => {
+      rafId = 0;
       const doc = document.documentElement;
       const scrollable = doc.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) {
-        setProgress(0);
-        return;
+      const ratio = scrollable <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / scrollable));
+
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
-      setProgress(Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)));
+      if (jewelRef.current) {
+        const px = ratio * window.innerWidth;
+        jewelRef.current.style.transform = `translate3d(${px.toFixed(1)}px, -50%, 0)`;
+      }
     };
 
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    window.addEventListener('resize', updateScroll, { passive: true });
+    const scheduleUpdate = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(applyProgress);
+    };
+
+    applyProgress();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
     return () => {
-      window.removeEventListener('scroll', updateScroll);
-      window.removeEventListener('resize', updateScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, []);
 
   return (
     <div className="royal-scroll-track" aria-hidden="true">
-      <div className="royal-scroll-fill" style={{ width: `${progress.toFixed(1)}%` }}>
-        <span className="royal-scroll-jewel" />
-      </div>
+      <div ref={fillRef} className="royal-scroll-fill" />
+      <span ref={jewelRef} className="royal-scroll-jewel" />
     </div>
   );
 }
@@ -82,7 +96,7 @@ export function RoyalAmbientAtmosphere() {
       {SKY_LANTERNS.map((lantern) => (
         <div
           key={lantern.id}
-          className="floating-akashdeep"
+          className={`floating-akashdeep lantern-${lantern.id}`}
           style={{
             left: lantern.left,
             animationDelay: lantern.delay,

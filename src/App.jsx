@@ -42,7 +42,7 @@ export default function App() {
     sacredAudio.playOpeningBlessing();
     const started = sacredAudio.startAmbientDrone();
     setAudioEnabled(Boolean(started));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, []);
 
   const handleToggleAudio = useCallback(() => {
@@ -60,7 +60,7 @@ export default function App() {
     sacredAudio.stopAmbientDrone();
     setAudioEnabled(false);
     setGateOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, []);
 
   // Scroll-reveal observer for sections once the invitation is opened

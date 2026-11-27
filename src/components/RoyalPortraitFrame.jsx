@@ -9,17 +9,18 @@ export default function RoyalPortraitFrame({
   variant = 'arch',
   className = '',
   kenBurns = true,
+  priority = false,
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
   const handlePointerMove = (e) => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - py) * 8,
-      ry: (px - 0.5) * 10,
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 9,
       gx: px * 100,
       gy: py * 100,
     });
@@ -39,31 +40,29 @@ export default function RoyalPortraitFrame({
         '--glow-y': `${tilt.gy.toFixed(1)}%`,
       }}
     >
-      <div className="portrait-conic-halo" aria-hidden="true" />
-      <div className="portrait-aura-ring" aria-hidden="true" />
-      <span className="portrait-spark spark-1" aria-hidden="true">
-        ✦
-      </span>
-      <span className="portrait-spark spark-2" aria-hidden="true">
-        ✧
-      </span>
-      <span className="portrait-spark spark-3" aria-hidden="true">
-        ✦
-      </span>
-      <span className="portrait-spark spark-4" aria-hidden="true">
-        ✿
-      </span>
+      <div className="portrait-stage-box">
+        <div className="portrait-conic-halo" aria-hidden="true" />
+        <div className="portrait-aura-ring" aria-hidden="true" />
+        <span className="portrait-spark spark-1" aria-hidden="true">
+          ✦
+        </span>
+        <span className="portrait-spark spark-2" aria-hidden="true">
+          ✧
+        </span>
 
-      <div className="portrait-media-window">
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className={`portrait-img ${kenBurns ? 'is-ken-burns' : ''}`}
-        />
-        <div className="portrait-vignette" aria-hidden="true" />
-        <div className="portrait-sheen-sweep" aria-hidden="true" />
-        <div className="portrait-pointer-glow" aria-hidden="true" />
+        <div className="portrait-media-window">
+          <img
+            src={src}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : undefined}
+            className={`portrait-img ${kenBurns ? 'is-ken-burns' : ''}`}
+          />
+          <div className="portrait-vignette" aria-hidden="true" />
+          <div className="portrait-sheen-sweep" aria-hidden="true" />
+          <div className="portrait-pointer-glow" aria-hidden="true" />
+        </div>
       </div>
 
       {(caption || hindiCaption) && (

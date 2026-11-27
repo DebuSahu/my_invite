@@ -28,7 +28,7 @@ export const STORY_SCENES = [
   {
     id: 'royal-couple',
     src: couplePortraitImg,
-    alt: 'AI illustrated royal Hindu wedding couple Mayank and Sapna beneath floral mandap arch',
+    alt: 'AI illustrated wedding couple Mayank and Sapna beneath floral mandap arch',
     hindiTitle: '॥ शुभ परिणय झलक ॥',
     title: 'Mayank & Sapna — Royal Vivah',
     variant: 'arch',

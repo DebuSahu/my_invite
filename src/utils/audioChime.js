@@ -72,6 +72,19 @@ class SacredAudioEngine {
     });
   }
 
+  playDiyaIgnite() {
+    const notes = [329.63, 440.0, 587.33];
+    notes.forEach((freq, idx) => {
+      this.playBellNote(freq, idx * 0.06, 1.4, 0.04);
+    });
+  }
+
+  playRevealTick(step = 0) {
+    const scale = [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99];
+    const freq = scale[step % scale.length];
+    this.playBellNote(freq, 0, 0.55, 0.025);
+  }
+
   startAmbientDrone() {
     const ctx = this.ensureContext();
     if (!ctx || this.isAmbientActive) return false;

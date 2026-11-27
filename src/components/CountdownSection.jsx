@@ -71,7 +71,7 @@ export default function CountdownSection() {
             >
               <span className="medallion-halo-arc" aria-hidden="true" />
               <div className="medallion-inner">
-                <span key={u.value} className="medallion-value digit-tick-pop">
+                <span className="medallion-value">
                   {String(u.value).padStart(2, '0')}
                 </span>
                 <span className="medallion-label">{u.label}</span>

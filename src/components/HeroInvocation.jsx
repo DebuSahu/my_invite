@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { ROYAL_PHOTOS } from '../data/illustrations';
 import RoyalPortraitFrame from './RoyalPortraitFrame';
-import StringPullDateReveal from './StringPullDateReveal';
+import MuhuratReveal from './MuhuratReveal';
 import {
   LitDiya,
   RoyalDivider,
@@ -25,7 +25,7 @@ export default function HeroInvocation({ onShowerFlowers, onRevealDates }) {
           <div className="invocation-top-strip">
             <SacredKalash size={68} className="kalash-flank kalash-float" />
             <div className="invocation-mantra-box">
-              <p className="sanskrit-invocation gold-foil-text">{WEDDING_DATA.sanskritInvocation}</p>
+              <p className="sanskrit-invocation">{WEDDING_DATA.sanskritInvocation}</p>
               <p className="sanskrit-shloka">
                 {WEDDING_DATA.ganeshShloka[0]}
                 <br />
@@ -46,6 +46,7 @@ export default function HeroInvocation({ onShowerFlowers, onRevealDates }) {
                 variant="medallion"
                 className="ganesha-portrait-frame"
                 kenBurns
+                priority
               />
             </div>
             <LitDiya size={74} className="hero-diya-right" />
@@ -88,6 +89,7 @@ export default function HeroInvocation({ onShowerFlowers, onRevealDates }) {
                 variant="arch"
                 className="hero-portrait-frame"
                 kenBurns
+                priority
               />
             </div>
 
@@ -122,7 +124,7 @@ export default function HeroInvocation({ onShowerFlowers, onRevealDates }) {
               </div>
             </div>
 
-            <StringPullDateReveal onRevealDates={onRevealDates} />
+            <MuhuratReveal onRevealDates={onRevealDates} />
 
             <div className="hero-cta-row">
               <button type="button" className="btn-royal-gold" onClick={onShowerFlowers}>

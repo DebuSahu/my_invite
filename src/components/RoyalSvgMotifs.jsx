@@ -381,7 +381,7 @@ export function SwingingToranGarland({ className = '' }) {
   return (
     <div className={`toran-wrapper ${className}`} aria-hidden="true">
       <svg
-        viewBox="0 0 1200 115"
+        viewBox="0 0 1200 96"
         preserveAspectRatio="xMidYMin slice"
         className="toran-svg"
         xmlns="http://www.w3.org/2000/svg"
@@ -459,10 +459,10 @@ export function SwingingToranGarland({ className = '' }) {
 
                   {/* Hanging Diya Bulb & Marigold Tassel at Center Dip */}
               <g className="toran-tassel-sway" style={{ transformOrigin: `${xMid}px 42px` }}>
-                <line x1={xMid} y1="45" x2={xMid} y2="75" stroke="#FCD34D" strokeWidth="1.8" />
-                <circle cx={xMid} cy="72" r="5.5" fill="#F59E0B" />
-                <circle cx={xMid} cy="83" r="4.5" fill="#DC2626" />
-                <circle cx={xMid} cy="92" r="3" fill="#FDE047" />
+                <line x1={xMid} y1="44" x2={xMid} y2="68" stroke="#FCD34D" strokeWidth="1.8" />
+                <circle cx={xMid} cy="66" r="5" fill="#F59E0B" />
+                <circle cx={xMid} cy="76" r="4" fill="#DC2626" />
+                <circle cx={xMid} cy="84" r="2.8" fill="#FDE047" />
               </g>
 
               {/* Twinkling Golden Fairy-Light Sparkles along Swag */}
@@ -578,11 +578,11 @@ export function VarmalaUnionEmblem({ size = 128 }) {
       </g>
       <circle cx="70" cy="70" r="50" fill="#4A0817" stroke="url(#union-gold)" strokeWidth="2.4" />
       <text
-        x="47"
-        y="78"
+        x="42"
+        y="77"
         textAnchor="middle"
         fill="#FFE58F"
-        fontSize="26"
+        fontSize="24"
         fontFamily="Cinzel Decorative, Georgia, serif"
         fontWeight="700"
       >
@@ -590,7 +590,7 @@ export function VarmalaUnionEmblem({ size = 128 }) {
       </text>
       <text
         x="70"
-        y="76"
+        y="75"
         textAnchor="middle"
         fill="#FB7185"
         fontSize="16"
@@ -599,11 +599,11 @@ export function VarmalaUnionEmblem({ size = 128 }) {
         ♥
       </text>
       <text
-        x="93"
-        y="78"
+        x="98"
+        y="77"
         textAnchor="middle"
         fill="#FFE58F"
-        fontSize="26"
+        fontSize="24"
         fontFamily="Cinzel Decorative, Georgia, serif"
         fontWeight="700"
       >
@@ -614,9 +614,8 @@ export function VarmalaUnionEmblem({ size = 128 }) {
         y="102"
         textAnchor="middle"
         fill="#F3D27A"
-        fontSize="10"
-        letterSpacing="2"
-        fontFamily="Cinzel, serif"
+        fontSize="11"
+        fontFamily="Noto Serif Devanagari, serif"
       >
         शुभ विवाह
       </text>

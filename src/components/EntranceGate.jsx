@@ -47,12 +47,14 @@ export default function EntranceGate({ onOpen }) {
             <img
               src={ROYAL_PHOTOS.ganesha}
               alt="Lord Ganesha seated on blooming lotus blessing the wedding"
+              decoding="async"
+              fetchPriority="high"
               className="gate-ganesha-gif is-static-ken-burns"
             />
           </div>
         </div>
 
-        <p className="gate-kicker">मांगलिक परिणयोत्सव • Royal Hindu Wedding</p>
+        <p className="gate-kicker">मांगलिक परिणयोत्सव • Shubh Vivah</p>
 
         <h1 className="gate-couple-title">
           <span className="gold-foil-text">{WEDDING_DATA.couple.groom.name}</span>

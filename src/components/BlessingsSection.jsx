@@ -188,6 +188,8 @@ export default function BlessingsSection({ onShowerFlowers }) {
                 <img
                   src={ROYAL_PHOTOS.kalashWelcome}
                   alt="AI illustrated sacred Purna Kalash flanked by glowing brass diyas"
+                  loading="lazy"
+                  decoding="async"
                   className="blessings-kalash-gif"
                 />
               </div>
