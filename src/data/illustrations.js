@@ -1,5 +1,6 @@
 import ganeshaRoyalImg from '../assets/images/ganesha-royal.jpg';
 import couplePortraitImg from '../assets/images/couple-portrait.jpg';
+import haldiMehndiImg from '../assets/images/haldi-mehndi.jpg';
 import varmalaCeremonyImg from '../assets/images/varmala-ceremony.jpg';
 import vivahPherasImg from '../assets/images/vivah-pheras.jpg';
 import receptionPalaceImg from '../assets/images/reception-palace.jpg';
@@ -8,6 +9,7 @@ import kalashWelcomeImg from '../assets/images/kalash-welcome.jpg';
 export const ROYAL_PHOTOS = {
   ganesha: ganeshaRoyalImg,
   royalPortrait: couplePortraitImg,
+  haldiMehndi: haldiMehndiImg,
   varmala: varmalaCeremonyImg,
   vivahPheras: vivahPherasImg,
   receptionPalace: receptionPalaceImg,
@@ -34,6 +36,17 @@ export const STORY_SCENES = [
     variant: 'arch',
     description:
       'Adorned in crimson-gold bridal lehenga and ivory-maroon sherwani beneath cascading rose and marigold mandap arches.',
+  },
+  {
+    id: 'haldi-mehndi',
+    src: haldiMehndiImg,
+    alt: 'AI illustrated couple celebrating Haldi and Mehndi with yellow marigold garlands and turmeric',
+    hindiTitle: '॥ शुभ हल्दी एवं मेहंदी उत्सव ॥',
+    title: 'Haldi & Mehndi • 31 Jan 2027',
+    sealedTitle: 'Haldi & Mehndi Celebration',
+    variant: 'palace',
+    description:
+      'Sunlit marigold pavilion filled with turmeric ubtan blessings, intricate bridal mehndi, and joyful family melodies at Gulmohar Garden, Kadilpur, Prayagraj.',
   },
   {
     id: 'varmala',
