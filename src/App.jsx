@@ -23,6 +23,7 @@ export default function App() {
   const [gateOpen, setGateOpen] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [burstSignal, setBurstSignal] = useState(0);
+  const [datesRevealed, setDatesRevealed] = useState(false);
 
   const triggerShower = useCallback((withChime = true) => {
     setBurstSignal((prev) => prev + 1);
@@ -32,8 +33,22 @@ export default function App() {
   }, []);
 
   const handleRevealDates = useCallback(() => {
+    setDatesRevealed(true);
     setBurstSignal((prev) => prev + 1);
     sacredAudio.playDateRevealFanfare();
+  }, []);
+
+  const handleResetDates = useCallback(() => {
+    setDatesRevealed(false);
+  }, []);
+
+  const scrollToMuhuratReveal = useCallback(() => {
+    const el = document.getElementById('muhurat-reveal');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   const handleOpenGate = useCallback(() => {
@@ -59,6 +74,7 @@ export default function App() {
   const handleReplayEntrance = useCallback(() => {
     sacredAudio.stopAmbientDrone();
     setAudioEnabled(false);
+    setDatesRevealed(false);
     setGateOpen(false);
     window.scrollTo(0, 0);
   }, []);
@@ -118,13 +134,26 @@ export default function App() {
             <HeroInvocation
               onShowerFlowers={() => triggerShower(true)}
               onRevealDates={handleRevealDates}
+              onResetReveal={handleResetDates}
             />
-            <CountdownSection />
+            <CountdownSection
+              datesRevealed={datesRevealed}
+              onGoToReveal={scrollToMuhuratReveal}
+            />
             <FamilySection />
-            <EventsSection />
-            <VenueSection />
-            <CartoonStoryGallery scenes={STORY_SCENES} />
-            <BlessingsSection onShowerFlowers={() => triggerShower(true)} />
+            <EventsSection
+              datesRevealed={datesRevealed}
+              onGoToReveal={scrollToMuhuratReveal}
+            />
+            <VenueSection
+              datesRevealed={datesRevealed}
+              onGoToReveal={scrollToMuhuratReveal}
+            />
+            <CartoonStoryGallery scenes={STORY_SCENES} datesRevealed={datesRevealed} />
+            <BlessingsSection
+              onShowerFlowers={() => triggerShower(true)}
+              datesRevealed={datesRevealed}
+            />
           </main>
 
           <footer className="royal-footer">
@@ -144,8 +173,9 @@ export default function App() {
                 <strong>Sahu Family &amp; Kushwaha Family</strong>
               </p>
               <p className="footer-couple-signoff">
-                Mayank &amp; Sapna &bull; 2 Feb 2027 &bull; Reception: 5 Feb 2027, Hotel Surya
-                Galaxy, Shuklaganj, Unnao
+                {datesRevealed
+                  ? 'Mayank & Sapna • 2 Feb 2027 • Reception: 5 Feb 2027, Hotel Surya Galaxy, Shuklaganj, Unnao'
+                  : 'Mayank & Sapna • Shubh Vivah & Reception • Hotel Surya Galaxy, Shuklaganj, Unnao'}
               </p>
             </div>
           </footer>

@@ -5,7 +5,7 @@ import { ROYAL_PHOTOS } from '../data/illustrations';
 
 const STORAGE_KEY = 'mayank_sapna_blessings_v1';
 
-export default function BlessingsSection({ onShowerFlowers }) {
+export default function BlessingsSection({ onShowerFlowers, datesRevealed = false }) {
   const [guestName, setGuestName] = useState('');
   const [attendingEvent, setAttendingEvent] = useState('Both Celebrations');
   const [guestCount, setGuestCount] = useState('2');
@@ -115,8 +115,12 @@ export default function BlessingsSection({ onShowerFlowers }) {
                   onChange={(e) => setAttendingEvent(e.target.value)}
                 >
                   <option value="Both Celebrations">Both Vivah &amp; Reception</option>
-                  <option value="Shubh Vivah (2 Feb 2027)">Shubh Vivah (2 Feb 2027)</option>
-                  <option value="Reception (5 Feb 2027)">Reception (5 Feb 2027)</option>
+                  <option value="Shubh Vivah">
+                    {datesRevealed ? 'Shubh Vivah (2 Feb 2027)' : 'Shubh Vivah'}
+                  </option>
+                  <option value="Grand Reception">
+                    {datesRevealed ? 'Reception (5 Feb 2027)' : 'Grand Reception'}
+                  </option>
                   <option value="Sending Blessings from Afar">Sending Blessings from Afar</option>
                 </select>
               </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clock } from 'lucide-react';
+import { Clock, Flame } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 
 function computeTimeLeft(targetIso) {
@@ -14,18 +14,19 @@ function computeTimeLeft(targetIso) {
   return { days, hours, minutes, seconds, arrived: false };
 }
 
-export default function CountdownSection() {
+export default function CountdownSection({ datesRevealed = false, onGoToReveal }) {
   const [activeEvent, setActiveEvent] = useState('wedding');
   const currentTarget = WEDDING_DATA.dates[activeEvent];
   const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(currentTarget.isoTarget));
 
   useEffect(() => {
+    if (!datesRevealed) return undefined;
     setTimeLeft(computeTimeLeft(currentTarget.isoTarget));
     const timerId = window.setInterval(() => {
       setTimeLeft(computeTimeLeft(currentTarget.isoTarget));
     }, 1000);
     return () => window.clearInterval(timerId);
-  }, [currentTarget.isoTarget]);
+  }, [currentTarget.isoTarget, datesRevealed]);
 
   const units = [
     { label: 'Days', hindi: 'दिन', value: timeLeft.days },
@@ -48,7 +49,7 @@ export default function CountdownSection() {
               className={`toggle-pill ${activeEvent === 'wedding' ? 'is-active' : ''}`}
               onClick={() => setActiveEvent('wedding')}
             >
-              Shubh Vivah • 2 Feb 2027
+              {datesRevealed ? 'Shubh Vivah • 2 Feb 2027' : 'Shubh Vivah • Date Sealed'}
             </button>
             <button
               type="button"
@@ -57,7 +58,7 @@ export default function CountdownSection() {
               className={`toggle-pill ${activeEvent === 'reception' ? 'is-active' : ''}`}
               onClick={() => setActiveEvent('reception')}
             >
-              Reception • 5 Feb 2027
+              {datesRevealed ? 'Reception • 5 Feb 2027' : 'Reception • Date Sealed'}
             </button>
           </div>
         </div>
@@ -66,13 +67,13 @@ export default function CountdownSection() {
           {units.map((u, idx) => (
             <div
               key={u.label}
-              className="countdown-medallion"
+              className={`countdown-medallion ${!datesRevealed ? 'is-countdown-sealed' : ''}`}
               style={{ '--stagger-delay': `${idx * 90}ms` }}
             >
               <span className="medallion-halo-arc" aria-hidden="true" />
               <div className="medallion-inner">
                 <span className="medallion-value">
-                  {String(u.value).padStart(2, '0')}
+                  {datesRevealed ? String(u.value).padStart(2, '0') : '--'}
                 </span>
                 <span className="medallion-label">{u.label}</span>
                 <span className="medallion-hindi">{u.hindi}</span>
@@ -84,11 +85,22 @@ export default function CountdownSection() {
         <p className="countdown-caption">
           <Clock size={15} />
           <span>
-            {timeLeft.arrived
-              ? `The auspicious celebration of ${currentTarget.title} has arrived!`
-              : `Until ${currentTarget.title} — ${currentTarget.fullDate}`}
+            {!datesRevealed
+              ? 'Sacred dates are sealed — light the Diya above to unlock the live countdown.'
+              : timeLeft.arrived
+                ? `The auspicious celebration of ${currentTarget.title} has arrived!`
+                : `Until ${currentTarget.title} — ${currentTarget.fullDate}`}
           </span>
         </p>
+
+        {!datesRevealed && onGoToReveal && (
+          <div className="countdown-reveal-cta-wrap">
+            <button type="button" className="sealed-reveal-pill-btn" onClick={onGoToReveal}>
+              <Flame size={15} />
+              <span>Light Sacred Diya Above to Reveal Dates</span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

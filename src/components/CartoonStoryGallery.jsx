@@ -1,7 +1,7 @@
 import React from 'react';
 import RoyalPortraitFrame from './RoyalPortraitFrame';
 
-export default function CartoonStoryGallery({ scenes }) {
+export default function CartoonStoryGallery({ scenes, datesRevealed = false }) {
   return (
     <section id="story-gallery" className="section-block gallery-section reveal-block">
       <div className="container">
@@ -26,11 +26,13 @@ export default function CartoonStoryGallery({ scenes }) {
                 src={scene.src}
                 alt={scene.alt}
                 hindiCaption={scene.hindiTitle}
-                caption={scene.title}
+                caption={datesRevealed ? scene.title : scene.sealedTitle || scene.title}
                 variant={scene.variant || 'palace'}
                 kenBurns
               />
-              <p className="story-card-note">{scene.description}</p>
+              <p className="story-card-note">
+                {datesRevealed ? scene.description : scene.sealedDescription || scene.description}
+              </p>
             </div>
           ))}
         </div>

@@ -51,6 +51,7 @@ export const STORY_SCENES = [
     alt: 'AI illustrated bride and groom circling sacred Havan Kund fire under golden mandap',
     hindiTitle: '॥ सप्तपदी — पवित्र अग्नि परिक्रमा ॥',
     title: 'Seven Sacred Pheras • 2 Feb 2027',
+    sealedTitle: 'Seven Sacred Pheras',
     variant: 'palace',
     description:
       'Hand-in-hand in golden Gathbandhan, circumambulating the glowing Havan Kund blessed by Vedic mantras and loved ones.',
@@ -64,6 +65,8 @@ export const STORY_SCENES = [
     variant: 'palace',
     description:
       'Celebrating together on 5 Feb 2027 at Hotel Surya Galaxy, Shuklaganj, Unnao beneath floating twilight sky lanterns.',
+    sealedDescription:
+      'Celebrating together at Hotel Surya Galaxy, Shuklaganj, Unnao beneath floating twilight sky lanterns.',
   },
   {
     id: 'kalash',

@@ -5,7 +5,7 @@ import { ROYAL_PHOTOS } from '../data/illustrations';
 import RoyalPortraitFrame from './RoyalPortraitFrame';
 import { LitDiya } from './RoyalSvgMotifs';
 
-export default function EventsSection() {
+export default function EventsSection({ datesRevealed = false, onGoToReveal }) {
   const [selectedRitual, setSelectedRitual] = useState(0);
   const { wedding, reception } = WEDDING_DATA.dates;
 
@@ -32,13 +32,27 @@ export default function EventsSection() {
               kenBurns
             />
 
-            <div className="ceremony-date-crest">
-              <span className="crest-day">{wedding.day}</span>
-              <div>
-                <span className="crest-month">{wedding.monthYear}</span>
-                <span className="crest-weekday">{wedding.weekday}</span>
+            {datesRevealed ? (
+              <div className="ceremony-date-crest">
+                <span className="crest-day">{wedding.day}</span>
+                <div>
+                  <span className="crest-month">{wedding.monthYear}</span>
+                  <span className="crest-weekday">{wedding.weekday}</span>
+                </div>
               </div>
-            </div>
+            ) : (
+              <button
+                type="button"
+                className="ceremony-date-crest is-sealed"
+                onClick={onGoToReveal}
+              >
+                <span className="crest-day">??</span>
+                <div>
+                  <span className="crest-month">Date Sealed</span>
+                  <span className="crest-weekday">Light Diya above to reveal</span>
+                </div>
+              </button>
+            )}
 
             <div className="ceremony-body">
               <p className="ceremony-hindi">{wedding.hindiTitle}</p>
@@ -56,14 +70,21 @@ export default function EventsSection() {
               </ul>
 
               <div className="ceremony-actions">
-                <button
-                  type="button"
-                  className="btn-card-gold"
-                  onClick={() => downloadEventIcs('vivah')}
-                >
-                  <CalendarPlus size={16} />
-                  <span>Save Vivah Date (.ics)</span>
-                </button>
+                {datesRevealed ? (
+                  <button
+                    type="button"
+                    className="btn-card-gold"
+                    onClick={() => downloadEventIcs('vivah')}
+                  >
+                    <CalendarPlus size={16} />
+                    <span>Save Vivah Date (.ics)</span>
+                  </button>
+                ) : (
+                  <button type="button" className="btn-card-gold" onClick={onGoToReveal}>
+                    <Flame size={16} />
+                    <span>Light Diya to Reveal Date</span>
+                  </button>
+                )}
               </div>
             </div>
           </article>
@@ -78,13 +99,27 @@ export default function EventsSection() {
               kenBurns
             />
 
-            <div className="ceremony-date-crest">
-              <span className="crest-day">{reception.day}</span>
-              <div>
-                <span className="crest-month">{reception.monthYear}</span>
-                <span className="crest-weekday">{reception.weekday}</span>
+            {datesRevealed ? (
+              <div className="ceremony-date-crest">
+                <span className="crest-day">{reception.day}</span>
+                <div>
+                  <span className="crest-month">{reception.monthYear}</span>
+                  <span className="crest-weekday">{reception.weekday}</span>
+                </div>
               </div>
-            </div>
+            ) : (
+              <button
+                type="button"
+                className="ceremony-date-crest is-sealed"
+                onClick={onGoToReveal}
+              >
+                <span className="crest-day">??</span>
+                <div>
+                  <span className="crest-month">Date Sealed</span>
+                  <span className="crest-weekday">Light Diya above to reveal</span>
+                </div>
+              </button>
+            )}
 
             <div className="ceremony-body">
               <p className="ceremony-hindi">{reception.hindiTitle}</p>
@@ -107,14 +142,21 @@ export default function EventsSection() {
               </ul>
 
               <div className="ceremony-actions">
-                <button
-                  type="button"
-                  className="btn-card-gold"
-                  onClick={() => downloadEventIcs('reception')}
-                >
-                  <CalendarPlus size={16} />
-                  <span>Save Reception Date (.ics)</span>
-                </button>
+                {datesRevealed ? (
+                  <button
+                    type="button"
+                    className="btn-card-gold"
+                    onClick={() => downloadEventIcs('reception')}
+                  >
+                    <CalendarPlus size={16} />
+                    <span>Save Reception Date (.ics)</span>
+                  </button>
+                ) : (
+                  <button type="button" className="btn-card-gold" onClick={onGoToReveal}>
+                    <Flame size={16} />
+                    <span>Light Diya to Reveal Date</span>
+                  </button>
+                )}
                 <a
                   href={reception.mapsUrl}
                   target="_blank"

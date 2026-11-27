@@ -12,7 +12,7 @@ import {
   VarmalaUnionEmblem,
 } from './RoyalSvgMotifs';
 
-export default function HeroInvocation({ onShowerFlowers, onRevealDates }) {
+export default function HeroInvocation({ onShowerFlowers, onRevealDates, onResetReveal }) {
   const { groom, bride } = WEDDING_DATA.couple;
 
   return (
@@ -124,7 +124,7 @@ export default function HeroInvocation({ onShowerFlowers, onRevealDates }) {
               </div>
             </div>
 
-            <MuhuratReveal onRevealDates={onRevealDates} />
+            <MuhuratReveal onRevealDates={onRevealDates} onResetReveal={onResetReveal} />
 
             <div className="hero-cta-row">
               <button type="button" className="btn-royal-gold" onClick={onShowerFlowers}>

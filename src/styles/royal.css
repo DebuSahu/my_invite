@@ -1746,6 +1746,38 @@
   font-size: 1.05rem;
 }
 
+.countdown-reveal-cta-wrap {
+  margin-top: 0.95rem;
+  display: flex;
+  justify-content: center;
+}
+
+.sealed-reveal-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 130, 0.6);
+  background: linear-gradient(135deg, rgba(114, 16, 38, 0.92), rgba(58, 6, 18, 0.96));
+  color: var(--gold-bright);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sealed-reveal-pill-btn:hover {
+  transform: translateY(-2px);
+  border-color: #fff2b3;
+}
+
+.countdown-medallion.is-countdown-sealed {
+  opacity: 0.88;
+}
+
 /* ========================
    FAMILY PARCHMENT CARDS
    ======================== */
@@ -1956,6 +1988,20 @@
   border-radius: 16px;
   background: linear-gradient(135deg, #fbe087, #cf911c);
   color: #340611;
+}
+
+.ceremony-date-crest.is-sealed {
+  border: 1.5px solid rgba(255, 224, 130, 0.55);
+  background: linear-gradient(135deg, rgba(96, 12, 32, 0.92), rgba(44, 5, 14, 0.98));
+  color: var(--gold-bright);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ceremony-date-crest.is-sealed:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
 }
 
 .crest-day {
@@ -2186,6 +2232,19 @@
   font-size: 0.84rem;
   color: #f9d878;
   margin-bottom: 0.75rem;
+}
+
+.venue-date-sealed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.venue-date-sealed-btn:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
 }
 
 .venue-palace-name {

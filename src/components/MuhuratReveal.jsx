@@ -33,7 +33,7 @@ const CELEBRATION_SPARKS = Array.from({ length: 18 }, (_, idx) => {
   };
 });
 
-export default function MuhuratReveal({ onRevealDates }) {
+export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
   const uid = useId().replace(/:/g, '');
   const { wedding, reception } = WEDDING_DATA.dates;
 
@@ -140,6 +140,9 @@ export default function MuhuratReveal({ onRevealDates }) {
     setReceptionLocked(false);
     setVivahPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Auspicious Day' });
     setReceptionPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Grand Evening' });
+    if (onResetReveal) {
+      onResetReveal();
+    }
   };
 
   const isRevealed = phase === 'revealed';
@@ -147,6 +150,7 @@ export default function MuhuratReveal({ onRevealDates }) {
 
   return (
     <div
+      id="muhurat-reveal"
       className={`muhurat-reveal-stage ${isIgniting ? 'is-igniting' : ''} ${
         isRevealed ? 'is-revealed' : ''
       }`}

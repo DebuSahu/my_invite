@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Check, Copy, ExternalLink, MapPin } from 'lucide-react';
+import { Check, Copy, ExternalLink, Flame, MapPin } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { ROYAL_PHOTOS } from '../data/illustrations';
 import RoyalPortraitFrame from './RoyalPortraitFrame';
 
-export default function VenueSection() {
+export default function VenueSection({ datesRevealed = false, onGoToReveal }) {
   const [copied, setCopied] = useState(false);
   const { reception } = WEDDING_DATA.dates;
 
@@ -28,7 +28,11 @@ export default function VenueSection() {
             <RoyalPortraitFrame
               src={ROYAL_PHOTOS.receptionPalace}
               alt="AI illustrated royal heritage reception palace for Hotel Surya Galaxy"
-              hindiCaption="॥ स्वागत द्वार • 5 फरवरी 2027 ॥"
+              hindiCaption={
+                datesRevealed
+                  ? '॥ स्वागत द्वार • 5 फरवरी 2027 ॥'
+                  : '॥ स्वागत द्वार • शुभ आशीर्वाद समारोह ॥'
+              }
               variant="palace"
               className="venue-palace-frame"
               kenBurns
@@ -36,9 +40,20 @@ export default function VenueSection() {
           </div>
 
           <div className="venue-details-content">
-            <span className="venue-date-tag">
-              {reception.fullDate} &bull; Aashirwad Samaroh
-            </span>
+            {datesRevealed ? (
+              <span className="venue-date-tag">
+                {reception.fullDate} &bull; Aashirwad Samaroh
+              </span>
+            ) : (
+              <button
+                type="button"
+                className="venue-date-tag venue-date-sealed-btn"
+                onClick={onGoToReveal}
+              >
+                <Flame size={13} />
+                <span>Date Sealed &bull; Light Diya Above to Reveal</span>
+              </button>
+            )}
             <h3 className="venue-palace-name">{reception.venueName}</h3>
             <p className="venue-palace-locality">{reception.venueLocality}</p>
             <p className="venue-welcome-note">
