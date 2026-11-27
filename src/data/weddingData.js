@@ -40,14 +40,13 @@ export const WEDDING_DATA = {
       day: '31',
       monthYear: 'January 2027',
       weekday: 'Sunday',
-      venueName: 'Gulmohar Garden',
-      venueLocality: 'Kadilpur, Prayagraj',
-      venueFull: 'Gulmohar Garden, Kadilpur, Prayagraj',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Gulmohar+Garden,+Kadilpur,+Prayagraj',
+      venueName: 'At Home',
+      venueLocality: 'Family Residence',
+      venueFull: 'At Home • Family Residence',
+      mapsUrl: '',
       subtitle: 'Turmeric Blessings & Henna Celebration',
       description:
-        'An auspicious morning of golden Haldi ubtan blessings, traditional folk melodies, and intricate bridal Mehndi surrounded by joyful family warmth.',
+        'An auspicious celebration of golden Haldi ubtan blessings, traditional folk melodies, and intricate bridal Mehndi surrounded by joyful family warmth at home.',
       ritualHighlights: ['Haldi Ubtan', 'Bridal Mehndi', 'Folk Sangeet', 'Family Blessings'],
     },
     wedding: {
@@ -102,7 +101,7 @@ export const WEDDING_DATA = {
       sanskrit: 'हल्दी एवं मेहंदी उत्सव',
       title: 'Haldi & Mehndi Festivities',
       description:
-        'Celebrated at Gulmohar Garden, Kadilpur, Prayagraj with fragrant turmeric blessings for purity and radiance, accompanied by bridal henna and joyful folk songs.',
+        'Celebrated warmly at home with fragrant turmeric blessings for purity and radiance, accompanied by bridal henna and joyful family folk songs.',
     },
     {
       sanskrit: 'वरमाला (जयमाला)',
@@ -140,9 +139,8 @@ export function downloadEventIcs(eventKey) {
       summary: 'Haldi & Mehndi: Mayank & Sapna',
       dtStart: '20270131T110000',
       dtEnd: '20270131T180000',
-      location: 'Gulmohar Garden, Kadilpur, Prayagraj',
-      description:
-        'Haldi & Mehndi Celebration of Mayank & Sapna at Gulmohar Garden, Kadilpur, Prayagraj.',
+      location: 'At Home — Family Residence',
+      description: 'Haldi & Mehndi Celebration of Mayank & Sapna at Home.',
       filename: 'Mayank-Sapna-Haldi-Mehndi-31Jan2027.ics',
     },
     vivah: {

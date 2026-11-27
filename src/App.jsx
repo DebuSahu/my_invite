@@ -174,8 +174,8 @@ export default function App() {
               </p>
               <p className="footer-couple-signoff">
                 {datesRevealed
-                  ? 'Mayank & Sapna • Haldi: 31 Jan 2027 • Vivah: 2 Feb 2027 (Gulmohar Garden, Kadilpur, Prayagraj) • Reception: 5 Feb 2027 (Hotel Surya Galaxy, Shuklaganj, Unnao)'
-                  : 'Mayank & Sapna • Haldi, Shubh Vivah (Gulmohar Garden, Kadilpur, Prayagraj) & Reception (Hotel Surya Galaxy, Shuklaganj, Unnao)'}
+                  ? 'Mayank & Sapna • Haldi & Mehndi: 31 Jan 2027 (At Home) • Vivah: 2 Feb 2027 (Gulmohar Garden, Kadilpur, Prayagraj) • Reception: 5 Feb 2027 (Hotel Surya Galaxy, Shuklaganj, Unnao)'
+                  : 'Mayank & Sapna • Haldi (At Home), Shubh Vivah (Gulmohar Garden, Kadilpur, Prayagraj) & Reception (Hotel Surya Galaxy, Shuklaganj, Unnao)'}
               </p>
             </div>
           </footer>

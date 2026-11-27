@@ -18,19 +18,19 @@ export default function VenueSection({ datesRevealed = false, onGoToReveal }) {
   const venues = [
     {
       id: 'wedding-venue',
-      kicker: 'Haldi, Mehndi & Shubh Vivah Venue',
+      kicker: 'Shubh Vivah (Wedding) Venue',
       photo: ROYAL_PHOTOS.vivahPheras,
       photoAlt: 'AI illustrated royal wedding mandap at Gulmohar Garden, Kadilpur, Prayagraj',
       hindiCaption: datesRevealed
-        ? '॥ विवाह स्थल • 31 जनवरी व 2 फरवरी 2027 ॥'
+        ? '॥ विवाह स्थल • 2 फरवरी 2027 ॥'
         : '॥ मांगलिक विवाह स्थल • गुलमोहर गार्डन ॥',
-      revealedDateTag: '31 Jan & 2 Feb 2027 • Haldi, Mehndi & Shubh Vivah',
+      revealedDateTag: `${wedding.fullDate} • Shubh Vivah`,
       venueName: wedding.venueName,
       venueLocality: wedding.venueLocality,
       venueFull: wedding.venueFull,
       mapsUrl: wedding.mapsUrl,
       note:
-        'Join us at Gulmohar Garden for the joyous Haldi & Mehndi festivities and the sacred Vedic Shubh Vivah ceremony.',
+        'Join us at Gulmohar Garden, Kadilpur, Prayagraj for the sacred Vedic Shubh Vivah ceremony and evening blessings.',
     },
     {
       id: 'reception-venue',

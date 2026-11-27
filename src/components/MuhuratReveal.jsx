@@ -221,7 +221,7 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
       locked: haldiLocked,
       preview: haldiPreview,
       venueFull: haldiMehndi.venueFull,
-      sealedNote: 'Kadilpur, Prayagraj',
+      sealedNote: 'At Home • Family Residence',
       ignitingNote: 'Reading Shubh Nakshatra...',
       ariaRevealed: `Haldi and Mehndi: ${haldiMehndi.fullDate} at ${haldiMehndi.venueFull}`,
       ariaSealed: 'Sealed Haldi and Mehndi date. Activate to reveal dates.',

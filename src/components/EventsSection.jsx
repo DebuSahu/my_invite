@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CalendarPlus, Flame, MapPin, Sparkles } from 'lucide-react';
+import { CalendarPlus, Flame, Home, MapPin, Sparkles } from 'lucide-react';
 import { WEDDING_DATA, downloadEventIcs } from '../data/weddingData';
 import { ROYAL_PHOTOS } from '../data/illustrations';
 import RoyalPortraitFrame from './RoyalPortraitFrame';
@@ -94,7 +94,7 @@ export default function EventsSection({ datesRevealed = false, onGoToReveal }) {
                 <p className="ceremony-desc">{event.description}</p>
 
                 <div className="venue-inline-pill">
-                  <MapPin size={16} />
+                  {event.mapsUrl ? <MapPin size={16} /> : <Home size={16} />}
                   <span>{event.venueFull}</span>
                 </div>
 
@@ -123,15 +123,17 @@ export default function EventsSection({ datesRevealed = false, onGoToReveal }) {
                       <span>Light Diya to Reveal Date</span>
                     </button>
                   )}
-                  <a
-                    href={event.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-card-outline"
-                  >
-                    <MapPin size={16} />
-                    <span>Open Maps</span>
-                  </a>
+                  {event.mapsUrl && (
+                    <a
+                      href={event.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-card-outline"
+                    >
+                      <MapPin size={16} />
+                      <span>Open Maps</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </article>

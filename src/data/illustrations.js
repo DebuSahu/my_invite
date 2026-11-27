@@ -46,7 +46,7 @@ export const STORY_SCENES = [
     sealedTitle: 'Haldi & Mehndi Celebration',
     variant: 'palace',
     description:
-      'Sunlit marigold pavilion filled with turmeric ubtan blessings, intricate bridal mehndi, and joyful family melodies at Gulmohar Garden, Kadilpur, Prayagraj.',
+      'Sunlit courtyard filled with turmeric ubtan blessings, intricate bridal mehndi, and joyful family melodies celebrating warmly at home.',
   },
   {
     id: 'varmala',
