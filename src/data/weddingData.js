@@ -30,13 +30,13 @@ export const WEDDING_DATA = {
     },
   },
   dates: {
-    haldiMehndi: {
-      id: 'haldi',
-      title: 'Haldi & Mehndi',
-      hindiTitle: 'शुभ हल्दी एवं मेहंदी उत्सव',
+    mehndi: {
+      id: 'mehndi',
+      title: 'Shubh Mehndi',
+      hindiTitle: 'शुभ मेहंदी उत्सव',
       shortDate: '31 Jan 2027',
       fullDate: 'Sunday, 31 January 2027',
-      isoTarget: '2027-01-31T11:00:00+05:30',
+      isoTarget: '2027-01-31T14:00:00+05:30',
       day: '31',
       monthYear: 'January 2027',
       weekday: 'Sunday',
@@ -44,10 +44,29 @@ export const WEDDING_DATA = {
       venueLocality: 'Family Residence',
       venueFull: 'At Home • Family Residence',
       mapsUrl: '',
-      subtitle: 'Turmeric Blessings & Henna Celebration',
+      subtitle: 'Bridal Henna & Folk Sangeet Celebration',
       description:
-        'An auspicious celebration of golden Haldi ubtan blessings, traditional folk melodies, and intricate bridal Mehndi surrounded by joyful family warmth at home.',
-      ritualHighlights: ['Haldi Ubtan', 'Bridal Mehndi', 'Folk Sangeet', 'Family Blessings'],
+        'An auspicious celebration of intricate bridal Mehndi, joyous dholak folk melodies, and heartfelt family warmth celebrating together at home.',
+      ritualHighlights: ['Bridal Mehndi', 'Dholak & Folk Songs', 'Green Henna Ritual', 'Family Warmth'],
+    },
+    haldi: {
+      id: 'haldi',
+      title: 'Shubh Haldi',
+      hindiTitle: 'शुभ हल्दी उत्सव',
+      shortDate: '1 Feb 2027',
+      fullDate: 'Monday, 1 February 2027',
+      isoTarget: '2027-02-01T11:00:00+05:30',
+      day: '01',
+      monthYear: 'February 2027',
+      weekday: 'Monday',
+      venueName: 'At Home',
+      venueLocality: 'Family Residence',
+      venueFull: 'At Home • Family Residence',
+      mapsUrl: '',
+      subtitle: 'Sacred Turmeric Ubtan Blessings',
+      description:
+        'A radiant celebration of golden Haldi ubtan blessings for purity and auspicious glow, accompanied by traditional Mangal Geet and family blessings at home.',
+      ritualHighlights: ['Haldi Ubtan', 'Mangal Geet', 'Turmeric Blessings', 'Family Blessings'],
     },
     wedding: {
       id: 'vivah',
@@ -98,10 +117,16 @@ export const WEDDING_DATA = {
         'Every auspicious Hindu rite begins by invoking Lord Vignaharta Ganesha and consecrating the Purna Kalash for peace, prosperity, and divine protection.',
     },
     {
-      sanskrit: 'हल्दी एवं मेहंदी उत्सव',
-      title: 'Haldi & Mehndi Festivities',
+      sanskrit: 'शुभ मेहंदी उत्सव',
+      title: 'Shubh Mehndi Celebration',
       description:
-        'Celebrated warmly at home with fragrant turmeric blessings for purity and radiance, accompanied by bridal henna and joyful family folk songs.',
+        'Celebrated warmly at home on 31 January 2027 with intricate bridal henna artistry, dholak folk melodies, and joyous family gatherings.',
+    },
+    {
+      sanskrit: 'शुभ हल्दी संस्कार',
+      title: 'Shubh Haldi Ubtan',
+      description:
+        'Celebrated at home on 1 February 2027 with fragrant golden turmeric blessings for purity, radiance, and auspicious beginnings.',
     },
     {
       sanskrit: 'वरमाला (जयमाला)',
@@ -135,13 +160,21 @@ export const WEDDING_DATA = {
 
 export function downloadEventIcs(eventKey) {
   const configs = {
-    haldi: {
-      summary: 'Haldi & Mehndi: Mayank & Sapna',
-      dtStart: '20270131T110000',
-      dtEnd: '20270131T180000',
+    mehndi: {
+      summary: 'Shubh Mehndi: Mayank & Sapna',
+      dtStart: '20270131T140000',
+      dtEnd: '20270131T190000',
       location: 'At Home — Family Residence',
-      description: 'Haldi & Mehndi Celebration of Mayank & Sapna at Home.',
-      filename: 'Mayank-Sapna-Haldi-Mehndi-31Jan2027.ics',
+      description: 'Shubh Mehndi Celebration of Mayank & Sapna at Home.',
+      filename: 'Mayank-Sapna-Mehndi-31Jan2027.ics',
+    },
+    haldi: {
+      summary: 'Shubh Haldi: Mayank & Sapna',
+      dtStart: '20270201T110000',
+      dtEnd: '20270201T160000',
+      location: 'At Home — Family Residence',
+      description: 'Shubh Haldi Celebration of Mayank & Sapna at Home.',
+      filename: 'Mayank-Sapna-Haldi-1Feb2027.ics',
     },
     vivah: {
       summary: 'Shubh Vivah: Mayank & Sapna (Hindu Wedding)',

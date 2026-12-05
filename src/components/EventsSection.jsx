@@ -7,15 +7,24 @@ import { LitDiya } from './RoyalSvgMotifs';
 
 export default function EventsSection({ datesRevealed = false, onGoToReveal }) {
   const [selectedRitual, setSelectedRitual] = useState(0);
-  const { haldiMehndi, wedding, reception } = WEDDING_DATA.dates;
+  const { mehndi, haldi, wedding, reception } = WEDDING_DATA.dates;
 
   const cards = [
     {
-      event: haldiMehndi,
+      event: mehndi,
+      icsKey: 'mehndi',
+      saveBtnText: 'Save Mehndi Date (.ics)',
+      photo: ROYAL_PHOTOS.mehndi,
+      photoAlt: 'AI illustrated couple celebrating Mehndi amidst jasmine garlands and henna artistry',
+      chipIcon: Sparkles,
+      featured: false,
+    },
+    {
+      event: haldi,
       icsKey: 'haldi',
       saveBtnText: 'Save Haldi Date (.ics)',
-      photo: ROYAL_PHOTOS.haldiMehndi,
-      photoAlt: 'AI illustrated couple celebrating Haldi and Mehndi amidst marigold garlands and turmeric',
+      photo: ROYAL_PHOTOS.haldi,
+      photoAlt: 'AI illustrated couple celebrating Haldi amidst marigold garlands and turmeric',
       chipIcon: Sparkles,
       featured: false,
     },

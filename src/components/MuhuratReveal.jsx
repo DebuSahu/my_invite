@@ -3,13 +3,22 @@ import { CalendarHeart, CalendarPlus, Flame, MapPin, RotateCcw, Sparkles } from 
 import { WEDDING_DATA, downloadEventIcs } from '../data/weddingData';
 import { sacredAudio } from '../utils/audioChime';
 
-const HALDI_SPIN_CANDIDATES = [
+const MEHNDI_SPIN_CANDIDATES = [
   { day: '12', monthYear: 'Jan 2027', weekday: 'Tuesday' },
   { day: '17', monthYear: 'Jan 2027', weekday: 'Sunday' },
   { day: '22', monthYear: 'Jan 2027', weekday: 'Friday' },
   { day: '26', monthYear: 'Jan 2027', weekday: 'Tuesday' },
   { day: '29', monthYear: 'Jan 2027', weekday: 'Friday' },
   { day: '30', monthYear: 'Jan 2027', weekday: 'Saturday' },
+];
+
+const HALDI_SPIN_CANDIDATES = [
+  { day: '15', monthYear: 'Jan 2027', weekday: 'Friday' },
+  { day: '20', monthYear: 'Jan 2027', weekday: 'Wednesday' },
+  { day: '24', monthYear: 'Jan 2027', weekday: 'Sunday' },
+  { day: '27', monthYear: 'Jan 2027', weekday: 'Wednesday' },
+  { day: '30', monthYear: 'Jan 2027', weekday: 'Saturday' },
+  { day: '31', monthYear: 'Jan 2027', weekday: 'Sunday' },
 ];
 
 const VIVAH_SPIN_CANDIDATES = [
@@ -44,17 +53,23 @@ const CELEBRATION_SPARKS = Array.from({ length: 18 }, (_, idx) => {
 
 export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
   const uid = useId().replace(/:/g, '');
-  const { haldiMehndi, wedding, reception } = WEDDING_DATA.dates;
+  const { mehndi, haldi, wedding, reception } = WEDDING_DATA.dates;
 
   // phases: 'locked' | 'igniting' | 'revealed'
   const [phase, setPhase] = useState('locked');
+  const [mehndiLocked, setMehndiLocked] = useState(false);
   const [haldiLocked, setHaldiLocked] = useState(false);
   const [vivahLocked, setVivahLocked] = useState(false);
   const [receptionLocked, setReceptionLocked] = useState(false);
-  const [haldiPreview, setHaldiPreview] = useState({
+  const [mehndiPreview, setMehndiPreview] = useState({
     day: '??',
     monthYear: 'JAN 2027',
-    weekday: 'Auspicious Festivity',
+    weekday: 'Henna Festivity',
+  });
+  const [haldiPreview, setHaldiPreview] = useState({
+    day: '??',
+    monthYear: 'FEB 2027',
+    weekday: 'Auspicious Haldi',
   });
   const [vivahPreview, setVivahPreview] = useState({
     day: '??',
@@ -81,10 +96,15 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
   useEffect(() => clearAllTimers, [clearAllTimers]);
 
   const finishReveal = useCallback(() => {
+    setMehndiPreview({
+      day: mehndi.day,
+      monthYear: mehndi.monthYear,
+      weekday: mehndi.weekday,
+    });
     setHaldiPreview({
-      day: haldiMehndi.day,
-      monthYear: haldiMehndi.monthYear,
-      weekday: haldiMehndi.weekday,
+      day: haldi.day,
+      monthYear: haldi.monthYear,
+      weekday: haldi.weekday,
     });
     setVivahPreview({
       day: wedding.day,
@@ -96,6 +116,7 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
       monthYear: reception.monthYear,
       weekday: reception.weekday,
     });
+    setMehndiLocked(true);
     setHaldiLocked(true);
     setVivahLocked(true);
     setReceptionLocked(true);
@@ -105,9 +126,12 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
       onRevealDates();
     }
   }, [
-    haldiMehndi.day,
-    haldiMehndi.monthYear,
-    haldiMehndi.weekday,
+    haldi.day,
+    haldi.monthYear,
+    haldi.weekday,
+    mehndi.day,
+    mehndi.monthYear,
+    mehndi.weekday,
     onRevealDates,
     reception.day,
     reception.monthYear,
@@ -131,6 +155,7 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
     }
 
     setPhase('igniting');
+    setMehndiLocked(false);
     setHaldiLocked(false);
     setVivahLocked(false);
     setReceptionLocked(false);
@@ -139,29 +164,42 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
     let tickIndex = 0;
     const spinInterval = window.setInterval(() => {
       tickIndex += 1;
-      const hPick = HALDI_SPIN_CANDIDATES[tickIndex % HALDI_SPIN_CANDIDATES.length];
+      const mPick = MEHNDI_SPIN_CANDIDATES[tickIndex % MEHNDI_SPIN_CANDIDATES.length];
+      const hPick = HALDI_SPIN_CANDIDATES[(tickIndex + 1) % HALDI_SPIN_CANDIDATES.length];
       const vPick = VIVAH_SPIN_CANDIDATES[(tickIndex + 1) % VIVAH_SPIN_CANDIDATES.length];
       const rPick = RECEPTION_SPIN_CANDIDATES[(tickIndex + 2) % RECEPTION_SPIN_CANDIDATES.length];
 
-      setHaldiPreview((prev) => (tickIndex >= 6 ? prev : hPick));
-      setVivahPreview((prev) => (tickIndex >= 9 ? prev : vPick));
+      setMehndiPreview((prev) => (tickIndex >= 4 ? prev : mPick));
+      setHaldiPreview((prev) => (tickIndex >= 7 ? prev : hPick));
+      setVivahPreview((prev) => (tickIndex >= 10 ? prev : vPick));
       setReceptionPreview(rPick);
-      if (tickIndex <= 10) {
+      if (tickIndex <= 12) {
         sacredAudio.playRevealTick(tickIndex);
       }
     }, 95);
     timersRef.current.push(spinInterval);
 
-    // 1-2-3 staggered Panchang reveal cadence
+    // 1-2-3-4 staggered Panchang reveal cadence
+    const mehndiTimer = window.setTimeout(() => {
+      setMehndiPreview({
+        day: mehndi.day,
+        monthYear: mehndi.monthYear,
+        weekday: mehndi.weekday,
+      });
+      setMehndiLocked(true);
+      sacredAudio.playRevealTick(3);
+    }, 450);
+    timersRef.current.push(mehndiTimer);
+
     const haldiTimer = window.setTimeout(() => {
       setHaldiPreview({
-        day: haldiMehndi.day,
-        monthYear: haldiMehndi.monthYear,
-        weekday: haldiMehndi.weekday,
+        day: haldi.day,
+        monthYear: haldi.monthYear,
+        weekday: haldi.weekday,
       });
       setHaldiLocked(true);
-      sacredAudio.playRevealTick(4);
-    }, 580);
+      sacredAudio.playRevealTick(5);
+    }, 760);
     timersRef.current.push(haldiTimer);
 
     const vivahTimer = window.setTimeout(() => {
@@ -172,21 +210,24 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
       });
       setVivahLocked(true);
       sacredAudio.playRevealTick(6);
-    }, 920);
+    }, 1080);
     timersRef.current.push(vivahTimer);
 
     // Lock in Grand Reception & fire celebration!
     const receptionTimer = window.setTimeout(() => {
       window.clearInterval(spinInterval);
       finishReveal();
-    }, 1260);
+    }, 1400);
     timersRef.current.push(receptionTimer);
   }, [
     clearAllTimers,
     finishReveal,
-    haldiMehndi.day,
-    haldiMehndi.monthYear,
-    haldiMehndi.weekday,
+    haldi.day,
+    haldi.monthYear,
+    haldi.weekday,
+    mehndi.day,
+    mehndi.monthYear,
+    mehndi.weekday,
     phase,
     wedding.day,
     wedding.monthYear,
@@ -196,10 +237,12 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
   const handleReplay = () => {
     clearAllTimers();
     setPhase('locked');
+    setMehndiLocked(false);
     setHaldiLocked(false);
     setVivahLocked(false);
     setReceptionLocked(false);
-    setHaldiPreview({ day: '??', monthYear: 'JAN 2027', weekday: 'Auspicious Festivity' });
+    setMehndiPreview({ day: '??', monthYear: 'JAN 2027', weekday: 'Henna Festivity' });
+    setHaldiPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Auspicious Haldi' });
     setVivahPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Auspicious Day' });
     setReceptionPreview({ day: '??', monthYear: 'FEB 2027', weekday: 'Grand Evening' });
     if (onResetReveal) {
@@ -212,19 +255,34 @@ export default function MuhuratReveal({ onRevealDates, onResetReveal }) {
 
   const plaques = [
     {
+      key: 'mehndi',
+      icsKey: 'mehndi',
+      saveLabel: 'Save Mehndi Date',
+      labelEn: 'Shubh Mehndi',
+      labelHi: 'शुभ मेहंदी',
+      icon: Sparkles,
+      locked: mehndiLocked,
+      preview: mehndiPreview,
+      venueFull: mehndi.venueFull,
+      sealedNote: 'At Home • Family Residence',
+      ignitingNote: 'Reading Shubh Nakshatra...',
+      ariaRevealed: `Shubh Mehndi: ${mehndi.fullDate} at ${mehndi.venueFull}`,
+      ariaSealed: 'Sealed Shubh Mehndi date. Activate to reveal dates.',
+    },
+    {
       key: 'haldi',
       icsKey: 'haldi',
       saveLabel: 'Save Haldi Date',
-      labelEn: 'Haldi & Mehndi',
-      labelHi: 'हल्दी व मेहंदी',
+      labelEn: 'Shubh Haldi',
+      labelHi: 'शुभ हल्दी',
       icon: Sparkles,
       locked: haldiLocked,
       preview: haldiPreview,
-      venueFull: haldiMehndi.venueFull,
+      venueFull: haldi.venueFull,
       sealedNote: 'At Home • Family Residence',
       ignitingNote: 'Reading Shubh Nakshatra...',
-      ariaRevealed: `Haldi and Mehndi: ${haldiMehndi.fullDate} at ${haldiMehndi.venueFull}`,
-      ariaSealed: 'Sealed Haldi and Mehndi date. Activate to reveal dates.',
+      ariaRevealed: `Shubh Haldi: ${haldi.fullDate} at ${haldi.venueFull}`,
+      ariaSealed: 'Sealed Shubh Haldi date. Activate to reveal dates.',
     },
     {
       key: 'vivah',

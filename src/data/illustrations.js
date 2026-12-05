@@ -1,5 +1,6 @@
 import ganeshaRoyalImg from '../assets/images/ganesha-royal.jpg';
 import couplePortraitImg from '../assets/images/couple-portrait.jpg';
+import mehndiCeremonyImg from '../assets/images/mehndi-ceremony.jpg';
 import haldiMehndiImg from '../assets/images/haldi-mehndi.jpg';
 import varmalaCeremonyImg from '../assets/images/varmala-ceremony.jpg';
 import vivahPherasImg from '../assets/images/vivah-pheras.jpg';
@@ -9,6 +10,8 @@ import kalashWelcomeImg from '../assets/images/kalash-welcome.jpg';
 export const ROYAL_PHOTOS = {
   ganesha: ganeshaRoyalImg,
   royalPortrait: couplePortraitImg,
+  mehndi: mehndiCeremonyImg,
+  haldi: haldiMehndiImg,
   haldiMehndi: haldiMehndiImg,
   varmala: varmalaCeremonyImg,
   vivahPheras: vivahPherasImg,
@@ -38,15 +41,26 @@ export const STORY_SCENES = [
       'Adorned in crimson-gold bridal lehenga and ivory-maroon sherwani beneath cascading rose and marigold mandap arches.',
   },
   {
-    id: 'haldi-mehndi',
-    src: haldiMehndiImg,
-    alt: 'AI illustrated couple celebrating Haldi and Mehndi with yellow marigold garlands and turmeric',
-    hindiTitle: '॥ शुभ हल्दी एवं मेहंदी उत्सव ॥',
-    title: 'Haldi & Mehndi • 31 Jan 2027',
-    sealedTitle: 'Haldi & Mehndi Celebration',
+    id: 'mehndi',
+    src: mehndiCeremonyImg,
+    alt: 'AI illustrated bride and groom celebrating Mehndi with intricate henna and dholak melodies',
+    hindiTitle: '॥ शुभ मेहंदी उत्सव ॥',
+    title: 'Shubh Mehndi • 31 Jan 2027',
+    sealedTitle: 'Shubh Mehndi Celebration',
     variant: 'palace',
     description:
-      'Sunlit courtyard filled with turmeric ubtan blessings, intricate bridal mehndi, and joyful family melodies celebrating warmly at home.',
+      'Sunlit royal courtyard filled with intricate bridal henna artistry, dholak folk melodies, and joyful family warmth celebrating at home.',
+  },
+  {
+    id: 'haldi',
+    src: haldiMehndiImg,
+    alt: 'AI illustrated couple celebrating Haldi with yellow marigold garlands and golden turmeric ubtan',
+    hindiTitle: '॥ शुभ हल्दी उत्सव ॥',
+    title: 'Shubh Haldi • 1 Feb 2027',
+    sealedTitle: 'Shubh Haldi Celebration',
+    variant: 'palace',
+    description:
+      'Radiant golden turmeric ubtan blessings for purity and auspicious glow, surrounded by marigold garlands and joyful family warmth at home.',
   },
   {
     id: 'varmala',
